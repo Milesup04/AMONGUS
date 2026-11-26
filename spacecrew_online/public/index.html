@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceCrew Online</title><link rel="stylesheet" href="style.css"></head>
+<body><div id="stars"></div><main>
+<header><div class="logo"><span class="logo-icon">◉</span><div><b>SPACE<span>CREW</span></b><small>ONLINE SOCIAL DEDUCTION</small></div></div><div class="status"><i></i> SERVER READY</div></header>
+<section id="home" class="panel home"><div class="eyebrow">MULTIPLAYER • UP TO 10 PLAYERS</div><h1>Trust no one.<br><em>Find the impostor.</em></h1><p>Team up, complete your assignments and work out who's sabotaging the mission.</p>
+<label>Your crewmate name</label><input id="name" maxlength="14" placeholder="Enter a name" value="Crewmate">
+<div class="actions"><button id="create" class="primary">Create a game <span>→</span></button><div class="join"><input id="code" maxlength="6" placeholder="ROOM CODE"><button id="join" class="secondary">Join</button></div></div>
+<div class="fine">No account needed · Share your room code with friends</div></section>
+<section id="lobby" class="panel hidden"><div class="topline"><div><div class="eyebrow">PRIVATE LOBBY</div><h2>Waiting for crew</h2></div><div class="codebox"><small>ROOM CODE</small><b id="roomCode">------</b><button id="copy">COPY</button></div></div>
+<div class="lobbygrid"><div><h3>CREW MEMBERS <span id="playerCount">0/10</span></h3><div id="players" class="players"></div></div><aside><h3>GAME SETTINGS</h3><label>Impostors</label><select id="impostors"><option value="1">1 Impostor</option><option value="2">2 Impostors</option></select><p class="hint">At least 4 players are needed to launch.</p><button id="start" class="primary full">Start game</button><button id="leave" class="textbtn">Leave lobby</button></aside></div></section>
+<section id="game" class="hidden"><div class="hud"><div class="hud-pill" id="rolePill">CREWMATE</div><div class="taskbar"><span>COMMON OBJECTIVE</span><div><i id="taskProgress"></i></div></div><div class="hud-pill" id="roomLabel">CAFETERIA</div></div>
+<div class="gamewrap"><canvas id="world" width="1000" height="700"></canvas><div class="maptag">THE ORBITAL · SECTOR 01</div><div class="controls">WASD / ARROWS TO MOVE <span>•</span> E INTERACT <span>•</span> R REPORT</div>
+<div class="gamebuttons"><button id="taskBtn">⚙ TASK</button><button id="reportBtn">REPORT</button><button id="meetingBtn">EMERGENCY</button><button id="killBtn" class="danger hidden">KILL</button></div></div>
+<div id="taskModal" class="modal hidden"><div class="modalcard"><button class="x" id="closeTask">×</button><div class="eyebrow">CREW ASSIGNMENT</div><h2 id="taskTitle">Calibrate navigation</h2><p id="taskDesc">Complete the assignment to help the crew.</p><div id="taskPuzzle"></div><button class="primary full" id="finishTask">Complete task</button></div></div>
+<div id="meeting" class="modal hidden"><div class="modalcard"><div class="eyebrow">EMERGENCY MEETING</div><h2 id="meetingTitle">Who is suspicious?</h2><p id="meetingInfo">Discuss with your friends, then vote.</p><div id="voteList" class="voteList"></div><button class="secondary full" id="skipVote">Skip vote</button></div></div>
+<div id="toast" class="toast hidden"></div></section>
+<section id="ended" class="panel hidden"><div class="eyebrow">MISSION COMPLETE</div><h1 id="endTitle">Game over</h1><div id="finalPlayers" class="players"></div><button class="primary full" id="backHome">Back to menu</button></section>
+</main><script src="/socket.io/socket.io.js"></script><script src="game.js"></script></body></html>
